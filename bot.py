@@ -1,4 +1,3 @@
-import asyncio
 import os
 
 import aiosqlite
@@ -8,9 +7,12 @@ dotenv.load_dotenv()
 
 import fluxer
 
+
 class NukoBot(fluxer.Bot):
     def __init__(self):
-        super().__init__(command_prefix=["!.", "n!", "n?"], intents=fluxer.Intents.all())
+        super().__init__(
+            command_prefix=["!.", "n!", "n?"], intents=fluxer.Intents.all()
+        )
 
         self.DB: aiosqlite.Connection = None
         self.CURSUR: aiosqlite.Cursor = None
@@ -26,7 +28,8 @@ class NukoBot(fluxer.Bot):
 
         await self.load_extensions()
 
+
 bot = NukoBot()
 
 if __name__ == "__main__":
-    bot.run(os.environ.get('TOKEN'))
+    bot.run(os.environ.get("TOKEN"))
