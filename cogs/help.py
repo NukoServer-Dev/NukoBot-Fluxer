@@ -1,5 +1,7 @@
 import fluxer
 
+from settings.automod import AUTOMODS
+
 class HelpCog(fluxer.Cog):
     def __init__(self, bot: fluxer.Bot):
         super().__init__(bot)
@@ -18,7 +20,11 @@ class HelpCog(fluxer.Cog):
 ロールパネルからロールを削除します。
 """, color=5793266)
         elif emoji == "🔨":
-            embed = fluxer.Embed(title="AutoMod", description="""`!.automod create <automod_id>`
+            automod_list = "\n".join(
+                f"・`{automod_id}`: {config.get('description', config.get('name', automod_id))}"
+                for automod_id, config in AUTOMODS.items()
+            )
+            embed = fluxer.Embed(title="AutoMod", description=f"""`!.automod create <automod_id>`
 AutoModを作成します。
 
 `!.automod delete <automod_id>`
@@ -34,7 +40,8 @@ AutoModを削除します。
 `!.clear_warn <user_id>`
 警告をクリアします。
 
-> <automod_id>には、現在`invite` `discord_invite`が指定できます。
+<automod_id>には、以下のIDが指定できます。
+{automod_list}
 """, color=5793266)
         elif emoji == "😆":
             embed = fluxer.Embed(title="楽しい", description="""`!.fox`
