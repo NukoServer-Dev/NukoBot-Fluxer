@@ -445,10 +445,7 @@ def normalize_command(raw: Any) -> dict[str, Any]:
         _as_str(raw.get("description") or "", "description", 1024) or ""
     )
 
-    permission_value = raw.get("user_permissions")
-    if permission_value is None:
-        # 仕様の綴り違いにも対応する
-        permission_value = raw.get("user_permissions", 8)
+    permission_value = raw.get("user_permissions", 0)
     permissions = _as_int(
         permission_value,
         "user_permissions",
