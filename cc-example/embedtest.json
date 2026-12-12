@@ -1,0 +1,27 @@
+{
+    "response": [
+        {
+            "id": 1,
+            "type": 1,
+            "embeds": [
+                {
+                    "title": "テスト1",
+                    "description": "{user.name} {user.id}"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "type": 1,
+            "embeds": [
+                {
+                    "title": "テスト2",
+                    "description": "テスト2"
+                }
+            ]
+        }
+    ],
+    "name": "embedtest",
+    "description": "埋め込みテスト",
+    "user_premissons": 8
+}
