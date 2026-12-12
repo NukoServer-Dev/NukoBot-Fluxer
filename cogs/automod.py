@@ -3,6 +3,8 @@ import re
 
 import fluxer
 
+from settings.automod import INVITE_RE
+
 
 class AutoModCog(fluxer.Cog):
     def __init__(self, bot: fluxer.Bot):
@@ -10,7 +12,7 @@ class AutoModCog(fluxer.Cog):
 
         self.AUTOMOD_IDS = ["invite", "discord_invite"]
         self.ACTION_IDS = ["none", "send_message"]
-        self.INVITE_RE = re.compile(r"fluxer\.gg/.+")
+        self.INVITE_RE = INVITE_RE
         self.DISCORD_INVITE_RE = re.compile(
             r"(discord\.(gg|com/invite|app\.com/invite)[/\\][\w-]+)"
         )
