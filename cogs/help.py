@@ -51,7 +51,7 @@ AutoModを削除します。
 指定したユーザーの情報を表示します。
 """, color=5793266)
         else:
-            embed = fluxer.Embed(title="SharkBotのヘルプ", description="""`!.help (引数なし)`
+            embed = fluxer.Embed(title="ぬこぬこBotのヘルプ", description="""`!.help (引数なし)`
 このメッセージを表示します。
 
 👜 ロールパネルを作成するコマンドを知ります。

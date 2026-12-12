@@ -10,7 +10,11 @@ import fluxer
 
 class NukoBot(fluxer.Bot):
     def __init__(self):
-        super().__init__(command_prefix=["!.", "n!", "n?"], intents=fluxer.Intents.all())
+        super().__init__(
+            command_prefix=["!.", "n!", "n?"],
+            intents=fluxer.Intents.all(),
+            api_url=os.environ.get('API_URL')
+        )
 
         self.DB: aiosqlite.Connection = None
         self.CURSUR: aiosqlite.Cursor = None
