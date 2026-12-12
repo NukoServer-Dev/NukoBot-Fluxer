@@ -23,5 +23,5 @@
     ],
     "name": "embedtest",
     "description": "埋め込みテスト",
-    "user_premissons": 8
+    "user_permissions": 8
 }

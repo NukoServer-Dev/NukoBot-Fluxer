@@ -107,7 +107,7 @@
   "description": "あいさつします",
   "response": [],
   "args": [],
-  "user_premissons": 0
+  "user_permissions": 0
 }
 ```
 
@@ -117,9 +117,9 @@
 | `description` | string | | 説明。最大 1024 文字 |
 | `response` | array | ✅ | 応答の配列。1〜5 個 |
 | `args` | array | | 引数の配列。最大 5 個 |
-| `user_premissons` | integer | | 実行に必要な権限ビットフィールド。省略時は `8`（管理者）。`0` で全員実行可能。`user_permissions` という綴りも受け付けます |
+| `user_permissions` | integer | | 実行に必要な権限ビットフィールド。`0` で全員実行可能。 |
 
-> `user_premissons` は仕様どおりの綴りです。
+> `user_permissions` は仕様どおりの綴りです。
 > このキーが無い場合は `user_permissions` も読み取ります。
 
 ### response

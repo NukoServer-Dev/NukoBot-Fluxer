@@ -13,5 +13,5 @@
     ],
     "name": "test",
     "description": "テストコマンド",
-    "user_premissons": 8
+    "user_permissions": 8
 }

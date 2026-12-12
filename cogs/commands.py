@@ -445,13 +445,13 @@ def normalize_command(raw: Any) -> dict[str, Any]:
         _as_str(raw.get("description") or "", "description", 1024) or ""
     )
 
-    permission_value = raw.get("user_premissons")
+    permission_value = raw.get("user_permissions")
     if permission_value is None:
         # 仕様の綴り違いにも対応する
         permission_value = raw.get("user_permissions", 8)
     permissions = _as_int(
         permission_value,
-        "user_premissons",
+        "user_permissions",
         minimum=0,
         maximum=(1 << 63) - 1,
     )
@@ -505,7 +505,7 @@ def normalize_command(raw: Any) -> dict[str, Any]:
         "name": name,
         "description": description,
         "args": args,
-        "user_premissons": permissions,
+        "user_permissions": permissions,
     }
 
 
@@ -927,7 +927,7 @@ class CommandsCog(fluxer.Cog):
     async def _execute_command(
         self, msg: fluxer.Message, data: dict[str, Any], raw_args: str
     ):
-        required_permissions = int(data.get("user_premissons", 0))
+        required_permissions = int(data.get("user_permissions", 0))
         if required_permissions and not await self._has_permissions(
             msg, required_permissions
         ):
