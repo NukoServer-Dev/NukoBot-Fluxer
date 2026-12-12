@@ -87,7 +87,7 @@
 {
   "guild_id": "123456789012345678",
   "commands": [
-    { "name": "...", "response": [], "args": [], "description": "", "user_premissons": 0 }
+    { "name": "...", "response": [], "args": [], "description": "", "user_permissions": 0 }
   ]
 }
 ```
@@ -290,7 +290,7 @@ Embed は fluxer の Embed 仕様に沿っています。
 
 ### 実行
 
-`user_premissons` に設定した権限ビットフィールドが必要です。
+`user_permissions` に設定した権限ビットフィールドが必要です。
 
 | 値 | 意味 |
 |---|---|
@@ -339,7 +339,7 @@ Bot を再起動するか `!.reload commands` を実行してください。
       "content": "こんにちは、{user.name} さん！ ({guild.name})"
     }
   ],
-  "user_premissons": 0
+  "user_permissions": 0
 }
 ```
 
@@ -368,7 +368,7 @@ Bot を再起動するか `!.reload commands` を実行してください。
       ]
     }
   ],
-  "user_premissons": 0
+  "user_permissions": 0
 }
 ```
 
@@ -401,7 +401,7 @@ Bot を再起動するか `!.reload commands` を実行してください。
       ]
     }
   ],
-  "user_premissons": 32
+  "user_permissions": 32
 }
 ```
 
@@ -414,7 +414,7 @@ Bot を再起動するか `!.reload commands` を実行してください。
   "response": [
     { "id": 1, "type": 2, "content": "Hello, {user.name}!" }
   ],
-  "user_premissons": 0
+  "user_permissions": 0
 }
 ```
 
@@ -477,4 +477,4 @@ Bot を再起動するか `!.reload commands` を実行してください。
 ### 権限エラーになる
 
 - 管理操作には「サーバー管理」権限が必要です。
-- 実行時は `user_premissons` の権限が必要です（`0` なら全員実行可能）。
+- 実行時は `user_permissions` の権限が必要です（`0` なら全員実行可能）。
