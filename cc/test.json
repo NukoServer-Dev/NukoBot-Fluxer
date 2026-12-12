@@ -1,0 +1,17 @@
+{
+    "response": [
+        {
+            "id": 1,
+            "type": 1,
+            "content": "テストです！"
+        },
+        {
+            "id": 2,
+            "type": 1,
+            "content": "テスト2です"
+        }
+    ],
+    "name": "test",
+    "description": "テストコマンド",
+    "user_premissons": 8
+}

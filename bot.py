@@ -15,7 +15,7 @@ if os.path.exists("data.db"):
 class NukoBot(fluxer.Bot):
     def __init__(self):
         super().__init__(
-            command_prefix=["!.", "n!", "n?"],
+            command_prefix=["!?"],
             intents=fluxer.Intents.all(),
             api_url=os.environ.get('API_URL')
         )
