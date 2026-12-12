@@ -1,0 +1,16 @@
+{
+    "response": [
+        {
+            "id": 1,
+            "type": 1,
+            "embeds": [
+                {
+                    "image": { "url": "https://i.imgur.com/gjRp51B.gif" },
+                    "footer": { "text": "by {user.name}" }
+                }
+            ]
+        }
+    ],
+    "name": "everyone",
+    "description": "everyone（!?）"
+}

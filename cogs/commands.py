@@ -927,7 +927,7 @@ class CommandsCog(fluxer.Cog):
     async def _execute_command(
         self, msg: fluxer.Message, data: dict[str, Any], raw_args: str
     ):
-        required_permissions = int(data.get("user_premissons", 8))
+        required_permissions = int(data.get("user_premissons", 0))
         if required_permissions and not await self._has_permissions(
             msg, required_permissions
         ):
