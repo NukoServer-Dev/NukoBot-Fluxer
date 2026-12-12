@@ -3,8 +3,10 @@ services:
     build: .
     volumes:
       - data:/app/data
+      - cc:/app/cc
     env_file:
       - .env
     restart: always
 volumes:
   data:
+  cc:
