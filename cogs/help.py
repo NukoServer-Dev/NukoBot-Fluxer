@@ -96,6 +96,10 @@ AutoModを削除します。
 
         self.HELP_SESSIONS.remove(reaction_info.message_id)
 
+    @fluxer.Cog.command(name="ping")
+    async def ping_command(self, msg: fluxer.Message):
+        await msg.reply(embed=fluxer.Embed(description="🏓Pong!", color=15890212))
+
 async def setup(bot: fluxer.Bot):
     await bot.add_cog(HelpCog(bot))
 

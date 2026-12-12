@@ -3,8 +3,6 @@ import fluxer
 from fluxer.gateway import GatewayPayload
 from fluxer.enums import GatewayOpcode
 
-import asyncio
-
 class BadgeCog(fluxer.Cog):
     def __init__(self, bot: fluxer.Bot):
         super().__init__(bot)
