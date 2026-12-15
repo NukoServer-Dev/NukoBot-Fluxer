@@ -57,15 +57,17 @@ AutoModを削除します。
             embed = fluxer.Embed(title="検索", description="""`!.userinfo <userid>`
 指定したユーザーの情報を表示します。
 """, color=5793266)
+        elif emoji == "💬":
+            embed = fluxer.Embed(title="カスタムコマンド", description="""`!.cc`
+カスタムコマンドを設定します。
+""", color=5793266)
         else:
             embed = fluxer.Embed(title="ぬこぬこBotのヘルプ", description="""`!.help (引数なし)`
 このメッセージを表示します。
 
-`!.cc`
-カスタムコマンド系を設定します。
-
 👜 ロールパネルを作成するコマンドを知ります。
 🔨 AutoModや、処罰関連の設定をするコマンドを知ります。
+💬 カスタムコマンドを設定するコマンドを知ります。
 🔍 検索などができるコマンドを知ります。
 😆 面白い機能とコマンドを知ります。
 """, color=5793266)
@@ -83,6 +85,7 @@ AutoModを削除します。
         await message.add_reaction("🏠")
         await message.add_reaction("👜")
         await message.add_reaction("🔨")
+        await message.add_reaction("💬")
         await message.add_reaction("🔍")
         await message.add_reaction("😆")
 

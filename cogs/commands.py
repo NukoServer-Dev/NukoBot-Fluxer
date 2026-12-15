@@ -584,7 +584,21 @@ class CommandsCog(fluxer.Cog):
         # 例: "!.cc create ..." -> ["!.cc", "create", "..."]
         parts = msg.content.split(maxsplit=2)
         if len(parts) < 2:
-            await msg.reply(self._management_usage())
+            await msg.reply(
+                embed=fluxer.Embed(title="カスタムコマンド", description="""`!.cc create`
+> JSONからカスタムコマンドを作成します。
+`!.cc delete <name>`
+> カスタムコマンドを削除します。
+`!.cc list`
+> カスタムコマンドのリストを表示します。
+`!.cc dump [name]`
+> カスタムコマンドをJSONとしてダンプします。
+`!.cc <name> [args...]`
+> カスタムコマンドを実行します（1）
+`!.<name> [args...]`
+> カスタムコマンドを実行します（2）
+""", color=5793266)
+            )
             return
 
         sub_command = parts[1]
@@ -609,26 +623,7 @@ class CommandsCog(fluxer.Cog):
                 await self._dump_commands(msg, rest)
             return
 
-        # `!.cc <name> <args>` はカスタムコマンドの実行
         await self._execute_named_command(msg, sub_command, rest)
-
-    def _management_usage(self) -> str:
-        return (
-            "カスタムコマンドの使用方法:\n"
-            "`!.cc create`\n"
-            "> JSONファイルを添付して、カスタムコマンドを作成します。\n"
-            "`!.cc delete <name>`\n"
-            "> このカスタムコマンドを削除します。\n"
-            "`!.cc list`\n"
-            "> カスタムコマンドの一覧を表示します。\n"
-            "`!.cc dump [name]`\n"
-            "> このカスタムコマンドをJSONでダンプします。\n"
-            "`!.cc <name> [args...]`\n"
-            "> カスタムコマンドを実行します。\n"
-            "`!.<name> [args...]`\n"
-            "> カスタムコマンドを実行します。\n"
-            "作成・削除・一覧・ダンプには「サーバー管理」権限が必要です。"
-        )
 
     # -------------------------------------------------------------------------
     # create / delete / list / dump
